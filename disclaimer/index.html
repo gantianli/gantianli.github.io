@@ -527,7 +527,95 @@ html[data-theme=dark] #preview3{--net:#ff91a8;--tr:#97c5ef}
  .csCard[open] ul,.csCard[open] .examples{animation:csIn .24s ease-out}
  @keyframes csIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
 }
-</style><script>if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('a[data-dest]').forEach(a=>a.pathname+='index.html'))</script></head>
+</style><script>if(location.protocol==='file:')document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('a[data-dest]').forEach(a=>a.pathname+='index.html'))</script><style>#preview5 h2,#results h2{text-wrap:balance}
+#preview5 time{color:var(--muted)}
+#results article{padding:30px 0;border-top:1px solid var(--line)}
+#results h2{font:normal clamp(26px,3vw,38px)/1.2 Georgia;color:var(--head);max-width:820px;margin:16px 0}
+#results p{max-width:780px;line-height:1.65}
+#results a,.reader a{text-decoration:none;color:var(--brand)}
+#results a:hover,.reader a:hover{text-decoration:underline}
+.reader{max-width:990px;margin:auto}
+.reader h1{max-width:890px;text-wrap:balance;font-size:clamp(32px,4.3vw,55px);margin:18px 0}
+.reader .meta{margin-bottom:24px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);padding:12px 0;border-block:1px solid var(--line);position:sticky;top:0;z-index:4}
+.tools button,.tools select{font:inherit;font-size:15px;color:var(--ink);background:var(--surface);padding:10px;border:1px solid var(--line);border-radius:5px;cursor:pointer;min-width:40px}
+.tools select{max-width:100%;flex:1;min-width:180px}
+.tools button:disabled{opacity:.4}
+.tools output{font-size:14px;min-width:54px;text-align:center}
+#paper{overflow:auto;background:var(--surface);padding:12px 0;scroll-margin-top:112px}
+.reportPage{display:block;width:min(100%,820px);margin:auto;box-shadow:0 2px 14px #0001}
+#paper.large .reportPage{width:1210px;max-width:none}
+@media(max-width:620px){.tools select{flex-basis:100%}.tools{gap:5px}.tools button{padding:8px}.reader .paths{margin-top:15px}}
+#paper{overflow-anchor:none;padding:12px 0}
+.reportPage{aspect-ratio:1312/1853;height:auto}
+.reportPage+.reportPage{margin-top:18px}
+#china .tools button:disabled{cursor:default}
+#china .tools select{min-width:0;text-overflow:ellipsis}
+#china .tools a{white-space:nowrap}
+#china .tools{box-shadow:0 4px 8px #00000005}
+#china .tools button:hover:enabled{color:var(--accent);border-color:var(--accent)}
+@media(max-width:620px){#china .tools select{width:100%}}
+
+#results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:42px 28px;margin-top:24px}
+#results article{position:relative;display:flex;flex-direction:column;min-width:0;padding:20px 0 0;border:0;border-top:2px solid var(--line)}
+#results article::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;background:var(--rule);transform:scaleX(0);transform-origin:left;transition:transform .26s ease}
+#results article:is(:hover,:focus-within)::before{transform:scaleX(1)}
+#results .meta{font-size:14px;color:var(--accent);line-height:1.5;margin:0;letter-spacing:0;text-transform:none}
+#results h2{font:600 clamp(20px,1.85vw,23px)/1.35 system-ui,sans-serif;letter-spacing:-.02em;margin:12px 0}
+#results h2 a{color:var(--head)}
+#results p{margin:0 0 20px;color:var(--muted);font-size:1rem;line-height:1.6;text-wrap:pretty}
+#results .paths{border:0;padding:0;margin:auto 0 0;gap:10px 20px;font-size:15px}
+#china .tools{position:relative;box-shadow:none}
+#paper{height:70vh;height:70svh;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;scrollbar-color:var(--muted) var(--surface);background:var(--surface);border-block:1px solid var(--line)}
+#paper:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+#paper::after{content:"";display:block;height:max(0px,calc(100% - var(--lastHeight,100%)))}
+@media(max-width:960px){#results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){#results{grid-template-columns:1fr;gap:30px}#paper{height:62vh;height:62svh;scrollbar-gutter:auto}}
+@media(prefers-reduced-motion:reduce){#results article::before{transition:none}}
+
+.caseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;margin-top:32px}
+.caseGrid article{border-top:2px solid var(--line);padding:20px 0 0;position:relative;display:flex;flex-direction:column;align-items:start}
+.caseGrid article::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;transform:scaleX(0);transform-origin:left;background:var(--rule);transition:transform .26s ease}
+.caseGrid article:is(:hover,:focus-within)::before{transform:scaleX(1)}
+.caseGrid .csNumber{margin:0;letter-spacing:.015em}
+.caseGrid h2{font:600 clamp(20px,1.85vw,23px)/1.35 system-ui,sans-serif;letter-spacing:-.02em;color:var(--head);margin:12px 0;text-wrap:balance}
+.caseGrid .csQuestion{margin:0 0 20px;font-size:1rem;line-height:1.6}
+.readCase,.caseReading a{font-size:15px;color:var(--brand);font-weight:600;text-decoration:none;margin-top:auto}
+.readCase::after{position:absolute;content:"";inset:0}
+.readCase:hover,.caseReading a:hover{text-decoration:underline}
+.readCase:focus-visible::after{outline:2px solid var(--focus);outline-offset:6px}
+.caseReading{max-width:760px;margin:auto}
+.caseReading .eyebrow{margin:38px 0 14px}
+.caseReading h1{font-size:clamp(32px,4.1vw,50px);line-height:1.12;text-wrap:balance;margin:0 0 18px}
+.caseReading dl{margin:32px 0;padding:8px 0 30px;border-top:2px solid var(--rule);border-bottom:1px solid var(--line)}
+.caseReading dt{margin:26px 0 8px;font-size:1.2rem;font-weight:650;color:var(--head)}
+.caseReading dd{margin:0;font-size:1.08rem;line-height:1.75;color:var(--ink)}
+@media(max-width:760px){.caseGrid{grid-template-columns:1fr;gap:32px}}
+@media(prefers-reduced-motion:reduce){.caseGrid article::before{transition:none}}
+
+.letters{margin-top:32px}
+.letter{border-top:2px solid var(--line);position:relative}
+.letter::before{content:"";position:absolute;inset:-2px 0 auto;height:2px;background:var(--rule);transform:scaleX(0);transform-origin:left;transition:transform .26s ease}
+.letter:is(:hover,:focus-within,[open])::before{transform:scaleX(1)}
+.letter summary{display:grid;grid-template-columns:15% 1fr auto;gap:0 24px;cursor:pointer;list-style:none;padding:24px 0;align-items:start}
+.letter summary::-webkit-details-marker{display:none}
+.letter summary:focus-visible{outline:2px solid var(--focus);outline-offset:5px}
+.annualYear{font:normal clamp(38px,4.5vw,56px)/1 Georgia,serif;color:var(--brand)}
+.annualTitle{display:block;font-size:clamp(20px,1.85vw,23px);font-weight:600;line-height:1.35;letter-spacing:-.02em;color:var(--head)}
+.annualDesc{display:block;max-width:62ch;color:var(--muted);line-height:1.6;margin:10px 0 16px;text-wrap:pretty}
+.annualStatus{color:var(--accent);font-size:14px;font-weight:600;padding-top:4px}
+.annualAction{font-size:15px;font-weight:600;color:var(--brand)}
+.annualAction::after{content:"";display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;margin:0 0 3px 11px;transform:rotate(45deg)}
+.letter[open] .annualAction::after{transform:rotate(225deg);margin-bottom:0}
+.letter[open] .annualAction span:first-child,.letter:not([open]) .annualAction span:last-child{display:none}
+.outline{margin-left:calc(15% + 24px);padding:20px 0 24px;border-top:1px solid var(--line)}
+.outline h2{font:600 16px/1.5 system-ui;color:var(--head);margin:0 0 12px}
+.outline ol{columns:2;list-style:decimal-leading-zero;margin:0;padding:0;color:var(--muted)}
+.outline li{margin-left:30px;break-inside:avoid;padding:4px 0 4px 6px}
+.outline li::marker{font-size:13px;color:var(--accent)}
+@media(max-width:760px){.letter summary{grid-template-columns:1fr auto;gap:16px}.annualText{grid-area:2/1/3/3}.outline{margin:0}.outline ol{columns:1}}
+@media(prefers-reduced-motion:reduce){.letter::before{transition:none}}
+</style></head>
 <body><a class="skip" href="#content">Skip to content</a><div class="topline"></div><header><div class="wrap"><div class="masthead"><div><a data-dest="explore" href="../" class="wordmark">GAN TIAN LI</a><div class="subbrand">Personal Investment &amp; Intellectual Archive</div></div><div class="actions"><button class="iconbutton" id="theme" aria-label="Switch to dark mode" title="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg></button><button class="iconbutton menu" id="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div></div><nav id="nav" aria-label="Primary"><a data-dest="explore" href="../">Explore</a><a data-dest="performance" href="../performance/">Performance</a><a data-dest="philosophy" href="../philosophy/">Philosophy</a><a data-dest="reports" href="../reports/">Annual Letters</a><a data-dest="research" href="../research/">Research</a><a data-dest="reflections" href="../reflections/">Reflections</a><a data-dest="about" href="../about/">About</a></nav></div></header>
 <main class="wrap" id="content" tabindex="-1">
 <section class="page" id="explore" data-page hidden>
@@ -559,16 +647,14 @@ html[data-theme=dark] #preview3{--net:#ff91a8;--tr:#97c5ef}
 <h3>Businesses that change the world</h3><p>They reshape industries and reinvest capital at attractive returns.</p>
 <h3>Businesses the world cannot easily disrupt</h3><p>They resist disruption and generate cash with minimal capital.</p>
 <div class="paths"><a data-dest="philosophy" href="../philosophy/">Investment philosophy →</a><a data-dest="research" href="../research/">Research →</a></div></article>
-<article id="preview5" hidden><p class="eyebrow">Research library</p><h2>Research</h2>
-<p>Company analysis, valuation and ideas on markets and business</p>
-<div class="paths"><a data-dest="research" href="../research/">Explore the research library →</a></div></article>
+<article id="preview5" hidden><p class="eyebrow">Latest research · Investment thesis</p><h2>Chinese Equities Will Outperform Over the Next Two Decades</h2><time datetime="2026-12-28">28 December 2026</time><div class="paths"><a href="/research/chinese-equities/">Read research →</a><a href="/research/">Explore all research →</a></div></article>
 <article id="preview6" hidden><p class="eyebrow">About</p><h2>Gan Tian Li</h2>
 <p>Tian is an independent investor based in Malaysia.</p>
 <div class="paths"><a data-dest="about" href="../about/">Follow his investment journey →</a></div></article>
 <article id="preview2" hidden><p class="eyebrow">Case 001 · Equity investing · 2026</p>
 <h2>FICO — Overestimating pricing power and management execution</h2>
 <p>I overestimated how far FICO could raise prices. Regulatory pressure and a cheaper alternative made me reconsider the investment.</p>
-<div class="paths"><a data-dest="reflections" href="../reflections/">Read the reflection →</a></div></article>
+<div class="paths"><a href="/reflections/fico/">Read the reflection →</a></div></article>
 </div></div></section>
 
 <section class="page" id="philosophy" data-page hidden><div class="article"><p class="eyebrow">Investment framework</p><h1>Investment philosophy</h1><p class="lead intro">I aim to compound capital through long-term business ownership</p>
@@ -608,7 +694,8 @@ html[data-theme=dark] #preview3{--net:#ff91a8;--tr:#97c5ef}
 </div>
 <p class="csClosing">A business that changes the world can become one the world struggles to change.</p>
 </div></section>
-<section class="page" id="reports" data-page hidden><p class="eyebrow">Publication archive</p><h1>Annual letters</h1><p class="lead intro">Portfolio decisions, performance and lessons by year</p><div class="archive-row"><div class="year">2026</div><div><h2>2026 Annual Investment Report</h2><p>Inaugural annual report covering investment philosophy, portfolio review and outlook.</p></div><div class="meta">Not yet published</div></div></section>
+<section class="page" id="reports" data-page hidden><p class="eyebrow">Publication archive</p><h1>Annual letters</h1><p class="lead intro">Portfolio decisions, performance and lessons by year</p><div class="letters"><details class="letter"><summary><span class="annualYear">2026</span><span class="annualText"><span class="annualTitle">Annual Investment Report</span><span class="annualDesc">My first annual letter reviews the businesses I owned, the decisions I made and what I learned.</span><span class="annualAction"><span>View outline</span><span>Hide outline</span></span></span><span class="annualStatus">Forthcoming</span></summary>
+<div class="outline"><h2>Planned contents</h2><ol><li>Investment philosophy</li><li>Market commentary</li><li>Investment performance</li><li>Portfolio review</li><li>Investment reflections</li><li>Outlook for 2027</li></ol></div></details></div></section>
 <section class="page" id="research" data-page hidden><p class="eyebrow">Research library</p><h1>Research</h1><p class="lead">Company analysis, valuation and ideas on markets and business</p><div class="filters"><input id="query" type="search" placeholder="Search publications…" aria-label="Search publications"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option>Company analysis</option><option>Investment thesis</option><option>Market commentary</option><option>Valuation research</option><option>Intellectual exploration</option></select></div><p class="meta" id="count" aria-live="polite"></p><div id="results"></div></section>
 <section class="page" id="performance" data-page hidden><div id="archive">
 <div class="hero">
@@ -677,8 +764,7 @@ html[data-theme=dark] #preview3{--net:#ff91a8;--tr:#97c5ef}
 </details>
 </section>
 </div></section>
-<section class="page" id="reflections" data-page hidden><p class="eyebrow">Accountability</p><h1>Reflections</h1><p class="lead intro">Where my judgement fell short and what I learned</p><article class="case-study"><div class="principle"><p class="eyebrow">Case 001 · Equity investing · 2026</p><h2>FICO — Overestimating pricing power and management execution</h2><p class="meta">Gan Tian Li · Investment reflection</p><p class="teaser">I overestimated how far FICO could raise prices. Regulatory pressure and a cheaper alternative made me reconsider the investment.</p>
-<details class="fico-entry"><summary><span class="when-closed">Read reflection</span><span class="when-open">Close reflection</span><svg aria-hidden="true" focusable="false" viewBox="0 0 20 20"><path d="M4 7l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><dl><dt>Original investment thesis</dt><dd>I invested in Fair Isaac Corporation (FICO) because of its monopoly-like position in US consumer credit scoring, perceived untapped pricing power and what I considered a fair valuation. Management's historical success with share repurchases also contributed to my conviction.</dd><dt>What changed</dt><dd>I came to recognise that aggressive pricing conflicted with regulatory objectives of mortgage affordability. The accelerated rollout of VantageScore as a lower-cost alternative threatened my assumptions about FICO's competitive position and future pricing power. Aggressive debt-financed repurchases and reduced pricing transparency further weakened my conviction.</dd><dt>Error in judgement</dt><dd>I underestimated the risk of regulatory intervention and placed excessive confidence in management's historical execution. My confidence in management exceeded my own understanding of the business.</dd><dt>Investment decision</dt><dd>As the original thesis deteriorated and balance sheet concerns increased, I exited the position at a realised loss.</dd><dt>Reflection and lesson</dt><dd>A dominant market position does not necessarily translate into unrestricted pricing power. I need to assess regulatory incentives, credible alternatives and management's capital allocation independently, rather than extrapolating past success.</dd></dl></details></div></article></section>
+<section class="page" id="reflections" data-page hidden><p class="eyebrow">Accountability</p><h1>Reflections</h1><p class="lead intro">Where my judgement fell short and what I learned</p><div class="caseGrid"><article><p class="csNumber">Case 001 · Equity investing · 2026</p><h2>FICO — Overestimating pricing power and management execution</h2><p class="csQuestion">I overestimated how far FICO could raise prices. Regulatory pressure and a cheaper alternative made me reconsider the investment.</p><a href="/reflections/fico/" class="readCase">Read reflection →</a></article></div></section>
 <section class="page" id="about" data-page hidden>
 <p class="eyebrow">About</p><h1>Gan Tian Li</h1>
 <p class="lead">Independent investor in Malaysia with a background in banking and finance</p>
@@ -700,7 +786,7 @@ html[data-theme=dark] #preview3{--net:#ff91a8;--tr:#97c5ef}
 </main><footer class="foot"><div class="wrap"><div class="footrow"><span>© 2026 Gan Tian Li · Personal Investment &amp; Intellectual Archive</span><a data-dest="disclaimer" href="../disclaimer/">Disclaimer</a></div></div></footer>
 <script>
 // Add only approved, public research entries here. Example fields: title, category, date, description, url.
-const publications=[];
+const publications=[{title:'Chinese Equities Will Outperform Over the Next Two Decades',category:'Investment thesis',keywords:'China',date:'28 December 2026',description:'What would it take for Chinese equities to beat US equities over twenty years?',url:'/research/chinese-equities/',pdf:'/research/chinese-equities/Gan-Tian-Li_Chinese-Equities-Will-Outperform-Over-the-Next-Two-Decades_2026-12-28.pdf',filename:'Gan-Tian-Li_Chinese-Equities-Will-Outperform-Over-the-Next-Two-Decades_2026-12-28.pdf'}];
 const pages=[...document.querySelectorAll('[data-page]')];const nav=document.getElementById('nav');const menu=document.getElementById('menu');const theme=document.getElementById('theme');
 function setMenu(open){nav.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')}
 const currentPage = "disclaimer";
@@ -722,7 +808,7 @@ function route(){
 }
 function setTheme(value){document.documentElement.dataset.theme=value;theme.setAttribute('aria-label',value==='dark'?'Switch to light mode':'Switch to dark mode');theme.innerHTML=value==='dark'?'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>':'<svg viewBox="0 0 24 24"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg>';try{localStorage.setItem('gtl-draft-theme',value)}catch{}}
 let saved;try{saved=localStorage.getItem('gtl-draft-theme')}catch{}setTheme(saved==='dark'?'dark':'light');theme.addEventListener('click',()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));menu.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));window.addEventListener('hashchange',route);route();
-function renderResearch(){const q=document.getElementById('query').value.toLowerCase().trim(),cat=document.getElementById('category').value;const filtered=publications.filter(p=>(cat==='all'||p.category===cat)&&[p.title,p.category,p.description,p.date].join(' ').toLowerCase().includes(q));const result=document.getElementById('results');result.replaceChildren();document.getElementById('count').textContent=publications.length?(filtered.length?filtered.length+' publication'+(filtered.length===1?'':'s'):'No publications match your search.'):'';if(!filtered.length)return;for(const p of filtered){const article=document.createElement('article');article.className='principle';const meta=document.createElement('div');meta.className='meta';meta.textContent=p.date+' · '+p.category;const heading=document.createElement('h2');const link=document.createElement('a');link.href=p.url;link.textContent=p.title;heading.append(link);const desc=document.createElement('p');desc.textContent=p.description;article.append(meta,heading,desc);result.append(article)}}document.getElementById('query').addEventListener('input',renderResearch);document.getElementById('category').addEventListener('change',renderResearch);renderResearch();
+function renderResearch(){const q=document.getElementById('query').value.toLowerCase().trim(),cat=document.getElementById('category').value;const filtered=publications.filter(p=>(cat==='all'||p.category===cat)&&[p.title,p.category,p.description,p.date,p.keywords].join(' ').toLowerCase().includes(q));const result=document.getElementById('results');result.replaceChildren();document.getElementById('count').textContent=publications.length?(filtered.length?filtered.length+' publication'+(filtered.length===1?'':'s'):'No publications match your search.'):'';if(!filtered.length)return;for(const p of filtered){const article=document.createElement('article');article.className='principle';const meta=document.createElement('div');meta.className='meta';meta.textContent=p.date+' · '+p.category;const heading=document.createElement('h2');const link=document.createElement('a');link.href=p.url;link.textContent=p.title;heading.append(link);const desc=document.createElement('p');desc.textContent=p.description;article.append(meta,heading,desc);article.insertAdjacentHTML('beforeend','<div class="paths"><a href="/research/chinese-equities/">Read research →</a><a class="getpdf" href="#" download="Gan-Tian-Li_Chinese-Equities-Will-Outperform-Over-the-Next-Two-Decades_2026-12-28.pdf">Download PDF ↓</a></div>');article.querySelector('.paths a').href=p.url;result.append(article);const dl=article.querySelector('.getpdf');if(p.pdf){dl.href=p.pdf;dl.download=p.filename||'';dl.classList.remove('getpdf')}else if(p.url!=='/research/chinese-equities/')dl.remove();else if(window.pdfURL)dl.href=window.pdfURL}}document.getElementById('query').addEventListener('input',renderResearch);document.getElementById('category').addEventListener('change',renderResearch);renderResearch();
 
 // Hover previews a principle. Click to keep it open. Touch and keyboard use native disclosure.
 for(const id of ['principle1','principle2','principle3','business1','business2']){
